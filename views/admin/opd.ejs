@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPD Management | MediCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: #101827;
+    color: white;
+}
+
+.layout {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #172438;
+    padding: 25px 16px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    margin: 5px 12px 35px;
+}
+
+.logo span {
+    color: #A78BFA;
+}
+
+.menu-title {
+    color: #8291a8;
+    font-size: 10px;
+    font-weight: 700;
+    margin: 25px 12px 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    border-radius: 8px;
+    color: #bdc9d9;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #2d3b53;
+    color: #A78BFA;
+}
+
+.nav a i {
+    width: 18px;
+    text-align: center;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    min-width: 0;
+    flex: 1;
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    max-width: calc(100% - 250px);
+    padding: 30px;
+}
+
+.header {
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.header p {
+    font-size: 13px;
+    color: #9eacc0;
+    margin-top: 7px;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    min-width: 0;
+    background: #202f45;
+    border: 1px solid #34445d;
+    padding: 22px;
+    border-radius: 13px;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #34445d;
+    color: #A78BFA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 17px;
+}
+
+.stat h3 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.stat p {
+    font-size: 12px;
+    color: #9eacc0;
+}
+
+/* CARD */
+
+.card {
+    min-width: 0;
+    max-width: 100%;
+    background: #202f45;
+    border: 1px solid #34445d;
+    padding: 23px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.filters input,
+.filters select {
+    padding: 12px;
+    background: #172438;
+    color: white;
+    border: 1px solid #40516a;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+    max-width: 100%;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filters select {
+    min-width: 160px;
+}
+
+.filters button {
+    padding: 12px 18px;
+    background: #A78BFA;
+    color: #101827;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reset {
+    color: #38D9E6;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* TABLE */
+
+.table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th,
+td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #34445d;
+    text-align: left;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+th {
+    color: #9eacc0;
+    font-weight: 600;
+}
+
+td {
+    color: #e2e8f0;
+}
+
+.patient-code {
+    font-size: 10px;
+    color: #9eacc0;
+    margin-top: 5px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.waiting {
+    background: #55451d;
+    color: #ffdc78;
+}
+
+.consultation {
+    background: #173e59;
+    color: #73cfff;
+}
+
+.completed {
+    background: #174b3c;
+    color: #70e0b4;
+}
+
+.cancelled {
+    background: #542b39;
+    color: #ffb6c5;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #9eacc0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main {
+        padding: 22px;
+    }
+}
+
+@media(max-width: 700px) {
+
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 0;
+        margin: 10px 8px 35px;
+    }
+
+    .logo span {
+        font-size: 20px;
+    }
+
+    .nav a {
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .nav a span,
+    .menu-title {
+        display: none;
+    }
+
+    .main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+        max-width: calc(100% - 65px);
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .stat {
+        padding: 18px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filters input,
+    .filters select,
+    .filters button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    table {
+        font-size: 10px;
+    }
+
+    th,
+    td {
+        padding: 10px 5px;
+        font-size: 10px;
+    }
+
+    .status {
+        white-space: normal;
+        padding: 5px 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">Medi<span>Care.</span></div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <nav class="nav">
+
+        <a href="/admin/dashboard">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/admin/departments">
+            <i class="fa-solid fa-hospital"></i>
+            <span>Departments</span>
+        </a>
+
+        <a href="/admin/doctors">
+            <i class="fa-solid fa-user-doctor"></i>
+            <span>Doctors</span>
+        </a>
+
+        <a href="/admin/patients">
+            <i class="fa-solid fa-users"></i>
+            <span>Patients</span>
+        </a>
+
+        <a href="/admin/opd" class="active">
+            <i class="fa-solid fa-ticket"></i>
+            <span>OPD Management</span>
+        </a>
+
+        <a href="/admin/prescriptions">
+            <i class="fa-solid fa-prescription"></i>
+            <span>Prescriptions</span>
+        </a>
+
+        <a href="/admin/medicines">
+            <i class="fa-solid fa-pills"></i>
+            <span>Medicines</span>
+        </a>
+
+    </nav>
+
+    <div class="menu-title">Account</div>
+
+    <nav class="nav">
+
+        <a href="/admin/settings">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+
+        <a href="/admin/logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <div class="header">
+        <h1>OPD Management</h1>
+        <p>Monitor patient tokens, doctor visits and OPD activity</p>
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+            <h3><%= totalOPDTokens %></h3>
+            <p>Total OPD Tokens</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-calendar-day"></i>
+            </div>
+            <h3><%= todayTokens %></h3>
+            <p>Today's Tokens</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+            <h3><%= waitingPatients %></h3>
+            <p>Waiting Patients</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3><%= completedVisits %></h3>
+            <p>Completed Visits</p>
+        </div>
+
+    </div>
+
+
+    <!-- OPD RECORDS -->
+
+    <div class="card">
+
+        <h2>All OPD Records</h2>
+
+        <form action="/admin/opd" method="GET" class="filters">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search patient, token, doctor..."
+            >
+
+            <select name="status">
+
+                <option value="">All Status</option>
+
+                <option value="Waiting" <%= statusFilter === 'Waiting' ? 'selected' : '' %>>
+                    Waiting
+                </option>
+
+                <option value="In Consultation" <%= statusFilter === 'In Consultation' ? 'selected' : '' %>>
+                    In Consultation
+                </option>
+
+                <option value="Completed" <%= statusFilter === 'Completed' ? 'selected' : '' %>>
+                    Completed
+                </option>
+
+                <option value="Cancelled" <%= statusFilter === 'Cancelled' ? 'selected' : '' %>>
+                    Cancelled
+                </option>
+
+            </select>
+
+            <button type="submit">Filter</button>
+
+            <a href="/admin/opd" class="reset">Reset</a>
+
+        </form>
+
+
+        <!-- TABLE -->
+
+        <div class="table-wrap">
+
+            <table id="opdTable">
+
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Visit Date</th>
+                        <th>Visit Type</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if (opdRecords.length === 0) { %>
+
+                        <tr>
+                            <td colspan="8" class="empty">
+                                No OPD records found.
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+
+                    <% opdRecords.forEach(opd => { %>
+
+                        <tr>
+
+                            <td>
+                                <strong>#<%= opd.tokenNumber || 'N/A' %></strong>
+                            </td>
+
+                            <td>
+                                <strong>
+                                    <%= opd.patient?.name || 'Unknown Patient' %>
+                                </strong>
+
+                                <div class="patient-code">
+                                    <%= opd.patient?.patientCode || '' %>
+                                </div>
+                            </td>
+
+                            <td>
+                                <%= opd.doctor?.user?.name || 'Not Assigned' %>
+                            </td>
+
+                            <td>
+                                <%= opd.department?.name || 'N/A' %>
+                            </td>
+
+                            <td>
+                                <%= (opd.tokenDate || opd.visitDate)
+                                    ? new Date(opd.tokenDate || opd.visitDate).toLocaleDateString('en-PK')
+                                    : 'N/A' %>
+                            </td>
+
+                            <td>
+                                <%= opd.visitType || 'N/A' %>
+                            </td>
+
+                            <td>
+                                <%= opd.reason || 'N/A' %>
+                            </td>
+
+                            <td>
+
+                                <span class="status
+                                    <%= opd.status === 'Waiting' ? 'waiting' :
+                                    opd.status === 'In Consultation' ? 'consultation' :
+                                    opd.status === 'Completed' ? 'completed' : 'cancelled' %>">
+
+                                    <%= opd.status %>
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+</div>
+
+
+<!-- SEARCH SCRIPT -->
+
+<script>
+
+const searchInput = document.getElementById('searchInput');
+
+const tableRows = document.querySelectorAll('#opdTable tbody tr');
+
+searchInput.addEventListener('input', function() {
+
+    const searchValue = this.value.toLowerCase();
+
+    tableRows.forEach(row => {
+
+        const rowText = row.innerText.toLowerCase();
+
+        row.style.display = rowText.includes(searchValue) ? '' : 'none';
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

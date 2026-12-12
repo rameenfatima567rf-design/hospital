@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Departments | MediCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{background:#101827;color:white}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#172438;padding:25px 16px;position:fixed;left:0;top:0;bottom:0;overflow-y:auto}
+.logo{font-size:23px;font-weight:800;margin:5px 12px 35px}
+.logo span{color:#A78BFA}
+.menu-title{color:#8291a8;font-size:10px;font-weight:700;margin:25px 12px 12px;text-transform:uppercase;letter-spacing:1px}
+.nav a{display:flex;align-items:center;gap:13px;padding:13px 14px;margin:5px 0;border-radius:8px;color:#bdc9d9;text-decoration:none;font-size:13px;transition:.2s}
+.nav a:hover,.nav a.active{background:#2d3b53;color:#A78BFA}
+.nav a i{width:18px;text-align:center}
+.main{margin-left:250px;width:calc(100% - 250px);padding:30px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:28px}
+.header h1{font-size:25px}
+.header p{color:#9baac0;font-size:13px;margin-top:7px}
+.wrapper{display:grid;grid-template-columns:340px 1fr;gap:22px}
+.panel{background:#202F45;border:1px solid #34445d;border-radius:14px;padding:24px;height:fit-content}
+.panel h2{font-size:17px;margin-bottom:23px}
+label{display:block;font-size:12px;margin-bottom:9px;color:#c6d1e0}
+input,textarea,select{width:100%;padding:12px;margin-bottom:18px;background:#172438;border:1px solid #40516a;border-radius:8px;outline:none;color:white;font-size:13px}
+textarea{height:100px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:#A78BFA}
+.btn{border:none;padding:12px 16px;border-radius:8px;background:#A78BFA;color:#101827;font-weight:700;cursor:pointer;font-size:12px;text-decoration:none;display:inline-block}
+.btn:hover{background:#38D9E6}
+.cancel{background:#40516a;color:white;margin-left:5px}
+.alert{padding:12px;background:#542b39;color:#ffb6c5;border-radius:8px;margin-bottom:17px;font-size:12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{padding:15px 12px;border-bottom:1px solid #34445d;text-align:left;font-size:12px}
+th{color:#9baac0;font-weight:600}
+td{color:#e2e8f0}
+.status{padding:6px 10px;border-radius:20px;font-size:10px;background:#174b3c;color:#70e0b4}
+.inactive{background:#542b39;color:#ffb6c5}
+.actions{display:flex;gap:7px}
+.edit{color:#38D9E6;text-decoration:none}
+.delete{background:none;border:none;color:#ff7e91;cursor:pointer}
+.empty{text-align:center;color:#9baac0;padding:35px}
+@media(max-width:1050px){.wrapper{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{width:65px;padding:20px 8px}.logo{font-size:0;margin:10px 8px 35px}.logo span{font-size:20px}.nav a{justify-content:center;padding:14px 5px}.nav a span,.menu-title{display:none}.nav a i{font-size:16px}.main{margin-left:65px;width:calc(100% - 65px);padding:18px}.wrapper{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">Medi<span>Care.</span></div>
+
+    <div class="menu-title">Main Menu</div>
+    <nav class="nav">
+        <a href="/admin/dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a href="/admin/departments" class="active"><i class="fa-solid fa-hospital"></i><span>Departments</span></a>
+        <a href="/admin/doctors"><i class="fa-solid fa-user-doctor"></i><span>Doctors</span></a>
+        <a href="/admin/patients"><i class="fa-solid fa-users"></i><span>Patients</span></a>
+        <a href="/admin/opd"><i class="fa-solid fa-ticket"></i><span>OPD Management</span></a>
+        <a href="/admin/prescriptions"><i class="fa-solid fa-prescription"></i><span>Prescriptions</span></a>
+        <a href="/admin/medicines"><i class="fa-solid fa-pills"></i><span>Medicines</span></a>
+    </nav>
+
+    <div class="menu-title">Account</div>
+    <nav class="nav">
+        <a href="/admin/settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a href="/admin/logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+    </nav>
+</aside>
+
+<main class="main">
+
+<div class="header">
+    <div>
+        <h1>Departments Management</h1>
+        <p>Add and manage hospital departments</p>
+    </div>
+</div>
+
+<div class="wrapper">
+
+<div class="panel">
+<h2><%= editDepartment ? 'Edit Department' : 'Add New Department' %></h2>
+
+<% if (error) { %>
+<div class="alert"><%= error %></div>
+<% } %>
+
+<form action="<%= editDepartment ? '/admin/departments/update/' + editDepartment._id : '/admin/departments/add' %>" method="POST">
+
+<label>Department Name</label>
+<input type="text" name="name" placeholder="Enter department name"
+value="<%= editDepartment ? editDepartment.name : '' %>" required>
+
+<label>Description</label>
+<textarea name="description" placeholder="Enter department description" required><%= editDepartment ? editDepartment.description : '' %></textarea>
+
+<label>Status</label>
+<select name="status">
+<option value="Active" <%= !editDepartment || editDepartment.status === 'Active' ? 'selected' : '' %>>Active</option>
+<option value="Inactive" <%= editDepartment && editDepartment.status === 'Inactive' ? 'selected' : '' %>>Inactive</option>
+</select>
+
+<button type="submit" class="btn">
+<%= editDepartment ? 'Update Department' : 'Save Department' %>
+</button>
+
+<% if (editDepartment) { %>
+<a href="/admin/departments" class="btn cancel">Cancel</a>
+<% } %>
+
+</form>
+</div>
+
+<div class="panel">
+<h2>All Departments</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<% if (departments.length > 0) { %>
+<% departments.forEach(department => { %>
+<tr>
+<td><%= department.name %></td>
+<td><%= department.description %></td>
+<td>
+<span class="status <%= department.status === 'Inactive' ? 'inactive' : '' %>">
+<%= department.status %>
+</span>
+</td>
+<td>
+<div class="actions">
+<a href="/admin/departments/edit/<%= department._id %>" class="edit" title="Edit"><i class="fa-solid fa-pen"></i></a>
+<form action="/admin/departments/delete/<%= department._id %>" method="POST" onsubmit="return confirm('Delete this department?')">
+<button type="submit" class="delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+</form>
+</div>
+</td>
+</tr>
+<% }) %>
+<% } else { %>
+<tr><td colspan="4" class="empty">No departments added yet.</td></tr>
+<% } %>
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All OPD Tokens | MediCare</title>
+
+    <link rel="stylesheet" href="/css/opd.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="opd-layout">
+
+    <aside class="opd-sidebar">
+
+        <div class="opd-sidebar-brand">
+            <i class="fa-solid fa-hospital"></i>
+            <span>MediCare<span class="purple-dot">.</span></span>
+        </div>
+
+        <div class="opd-sidebar-label">OPD MANAGEMENT</div>
+
+        <a href="/opd/dashboard" class="opd-side-link">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </a>
+
+        <a href="/opd/register" class="opd-side-link">
+            <i class="fa-solid fa-ticket"></i> Generate Token
+        </a>
+
+        <a href="/opd/alltokens" class="opd-side-link active">
+            <i class="fa-solid fa-list"></i> All Tokens
+        </a>
+
+        <div class="opd-sidebar-bottom">
+
+            <div class="opd-staff-mini">
+                <div class="opd-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong><%= staff.name %></strong>
+                    <small>OPD Staff</small>
+                </div>
+            </div>
+
+            <a href="/opd/logout" class="opd-logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="opd-main">
+
+        <header class="opd-topbar">
+            <div>
+                <h1>All OPD Tokens</h1>
+                <p>Manage and view registered outpatient visits.</p>
+            </div>
+
+            <a href="/opd/register" class="opd-generate-btn">
+                <i class="fa-solid fa-plus"></i> New Token
+            </a>
+        </header>
+
+        <section class="opd-recent-section">
+
+            <div class="opd-section-heading">
+                <div>
+                    <h2>Token Records</h2>
+                    <p>Total records: <%= tokens.length %></p>
+                </div>
+            </div>
+
+            <div class="opd-token-filter">
+                <div class="opd-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="tokenSearch" placeholder="Search patient, doctor, token...">
+                </div>
+
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Waiting">Waiting</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="opd-table-wrapper">
+
+                <table class="opd-table" id="tokensTable">
+
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Department</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Print</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (tokens.length === 0) { %>
+                            <tr>
+                                <td colspan="7" class="opd-empty">
+                                    No OPD tokens found.
+                                </td>
+                            </tr>
+                        <% } %>
+
+                        <% tokens.forEach(token => { %>
+
+                            <tr class="token-row">
+
+                                <td>
+                                    <span class="opd-token-badge">
+                                        #<%= token.tokenNumber %>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        <%= token.patient ? token.patient.name : 'Patient Deleted' %>
+                                    </strong>
+
+                                    <small class="opd-table-sub">
+                                        <%= token.patient ? token.patient.patientCode : '-' %>
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <%= token.doctor ? token.doctor.name : 'N/A' %>
+                                </td>
+
+                                <td>
+                                    <%= token.department ? token.department.name : 'N/A' %>
+                                </td>
+
+                                <td>
+                                    <%= new Date(token.createdAt).toLocaleDateString('en-PK') %>
+                                </td>
+
+                                <td>
+                                    <span class="opd-status <%= token.status.toLowerCase().replace(' ', '-') %>">
+                                        <%= token.status %>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a href="/opd/token/<%= token._id %>" class="opd-print-link" title="Print Token">
+                                        <i class="fa-solid fa-print"></i>
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+                <div id="noTokenResults" class="opd-empty" style="display:none">
+                    No matching tokens found.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+const tokenSearch = document.getElementById('tokenSearch');
+const statusFilter = document.getElementById('statusFilter');
+const tokenRows = document.querySelectorAll('.token-row');
+const noResults = document.getElementById('noTokenResults');
+
+function filterTokens() {
+
+    const searchText = tokenSearch.value.toLowerCase().trim();
+    const status = statusFilter.value.toLowerCase();
+
+    let visibleCount = 0;
+
+    tokenRows.forEach(row => {
+
+        const text = row.innerText.toLowerCase();
+        const rowStatus = row.querySelector('.opd-status').innerText.trim().toLowerCase();
+
+        const matchesSearch = text.includes(searchText);
+        const matchesStatus = !status || rowStatus === status;
+
+        if (matchesSearch && matchesStatus) {
+            row.style.display = '';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+
+    });
+
+    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+tokenSearch.addEventListener('input', filterTokens);
+statusFilter.addEventListener('change', filterTokens);
+</script>
+
+</body>
+</html>

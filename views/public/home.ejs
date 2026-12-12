@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Hospital | Home</title>
+
+    <link rel="stylesheet" href="/css/public.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            Medi<span>Care</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="/" class="active">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+
+        <div class="nav-icon" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-tag">
+                <i class="fa-solid fa-heart-pulse"></i>
+                WELCOME TO MEDICARE
+            </span>
+
+            <h1>
+                Your Health Is Our
+                <span>First Priority</span>
+            </h1>
+
+            <p>
+                Providing quality healthcare with compassion,
+                advanced technology and experienced medical professionals.
+            </p>
+
+            <a href="#services" class="hero-btn">
+                Explore Our Services
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="hero-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <div class="section-heading">
+            <span>ABOUT MEDICARE</span>
+            <h2>Care That Makes A Difference</h2>
+            <p>
+                Your health and wellbeing matter to us.
+                We are committed to providing reliable and quality healthcare.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- PORTALS SECTION -->
+    <section class="portals-section" id="services">
+
+        <div class="section-heading">
+            <span>MEDICARE PORTALS</span>
+            <h2>Choose Your Portal</h2>
+            <p>
+                Access the portal according to your role
+                and manage your healthcare activities.
+            </p>
+        </div>
+
+        <div class="portal-grid">
+
+            <!-- DOCTOR PORTAL -->
+            <div class="portal-card doctor-card">
+                <div class="portal-image">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800"
+                        alt="Doctor">
+                    <div class="image-overlay"></div>
+                </div>
+
+                <div class="portal-content">
+                    <div class="portal-icon">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+
+                    <h3>Doctor Portal</h3>
+
+                    <p>
+                        Manage patients, view appointments
+                        and provide medical prescriptions.
+                    </p>
+
+                    <a href="/doctor/login" class="portal-btn">
+                        Login <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- PATIENT PORTAL -->
+            <div class="portal-card patient-card">
+                <div class="portal-image">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800"
+                        alt="Patient">
+                    <div class="image-overlay"></div>
+                </div>
+
+                <div class="portal-content">
+                    <div class="portal-icon">
+                        <i class="fa-solid fa-hospital-user"></i>
+                    </div>
+
+                    <h3>Patient Portal</h3>
+
+                    <p>
+                        Register yourself, manage your profile
+                        and access your healthcare information.
+                    </p>
+
+                    <div class="portal-actions">
+                        <a href="/patient/login" class="portal-btn">
+                            Login <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="/patient/register" class="register-btn">
+                            Register
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- OPD PORTAL -->
+            <div class="portal-card opd-card">
+                <div class="portal-image">
+                    <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800"
+                        alt="OPD">
+                    <div class="image-overlay"></div>
+                </div>
+
+                <div class="portal-content">
+                    <div class="portal-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+
+                    <h3>OPD Portal</h3>
+
+                    <p>
+                        Manage patient tokens, appointments
+                        and daily OPD activities.
+                    </p>
+
+                    <a href="/opd/login" class="portal-btn">
+                        Login <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- MEDICAL PORTAL -->
+            <div class="portal-card medical-card">
+                <div class="portal-image">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800"
+                        alt="Medical">
+                    <div class="image-overlay"></div>
+                </div>
+
+                <div class="portal-content">
+                    <div class="portal-icon">
+                        <i class="fa-solid fa-capsules"></i>
+                    </div>
+
+                    <h3>pharmacy Portal</h3>
+
+                    <p>
+                        Manage medicines, prescriptions
+                        and pharmacy inventory.
+                    </p>
+
+                    <a href="/pharmacy/login" class="portal-btn">
+                        Login <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <a href="/" class="logo">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    Medi<span>Care</span>
+                </a>
+
+                <p>
+                    Your trusted healthcare partner.
+                    We are dedicated to providing quality
+                    medical care for everyone.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Our Portals</h3>
+                <a href="/doctor/login">Doctor Portal</a>
+                <a href="/patient/login">Patient Portal</a>
+                <a href="/opd/login">OPD Portal</a>
+                <a href="/pharmacy/login">Pharmacy Portal</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Pakistan</p>
+                <p><i class="fa-solid fa-phone"></i> +92 300 0000000</p>
+                <p><i class="fa-solid fa-envelope"></i> info@medicare.com</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 MediCare Hospital. All Rights Reserved.</p>
+            <p>Designed with <i class="fa-solid fa-heart"></i> for Better Healthcare</p>
+        </div>
+
+    </footer>
+
+
+    <!-- MOBILE MENU SCRIPT -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function () {
+                navLinks.classList.toggle('show');
+
+                const icon = menuToggle.querySelector('i');
+
+                if (navLinks.classList.contains('show')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Menu close after clicking any navbar link
+            navLinks.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    navLinks.classList.remove('show');
+
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>

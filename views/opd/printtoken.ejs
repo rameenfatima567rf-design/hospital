@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPD Token #<%= token.tokenNumber %></title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #101827;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        .print-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .print-actions button,
+        .print-actions a {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 18px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .print-btn {
+            background: #A78BFA;
+            color: #101827;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            background: #202F45;
+            color: #fff;
+        }
+
+        .token-paper {
+            width: 100%;
+            max-width: 420px;
+            margin: auto;
+            padding: 28px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .hospital-heading {
+            text-align: center;
+            padding-bottom: 18px;
+            border-bottom: 2px dashed #ccc;
+        }
+
+        .hospital-heading i {
+            font-size: 35px;
+            color: #6850B5;
+        }
+
+        .hospital-heading h1 {
+            margin: 10px 0 5px;
+            font-size: 23px;
+        }
+
+        .hospital-heading p {
+            margin: 0;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .token-number-section {
+            margin: 20px 0;
+            padding: 18px;
+            text-align: center;
+            background: #F2EEFF;
+            border-radius: 9px;
+        }
+
+        .token-number-section span {
+            display: block;
+            color: #6850B5;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .token-number-section h2 {
+            margin: 8px 0 0;
+            font-size: 58px;
+            color: #51418D;
+        }
+
+        .token-details {
+            margin-top: 18px;
+        }
+
+        .token-detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 11px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        .token-detail-row span {
+            color: #777;
+        }
+
+        .token-detail-row strong {
+            text-align: right;
+            color: #222;
+        }
+
+        .token-footer {
+            text-align: center;
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 2px dashed #ccc;
+        }
+
+        .token-footer p {
+            margin: 5px 0;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .token-footer strong {
+            color: #51418D;
+        }
+
+        @media print {
+
+            @page {
+                size: 80mm auto;
+                margin: 5mm;
+            }
+
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .print-actions {
+                display: none !important;
+            }
+
+            .token-paper {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                padding: 5mm;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="print-actions">
+    <button class="print-btn" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> Print Token
+    </button>
+
+    <a href="/opd/dashboard" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+</div>
+
+<div class="token-paper">
+
+    <div class="hospital-heading">
+        <i class="fa-solid fa-hospital"></i>
+        <h1>MediCare Hospital</h1>
+        <p>Outpatient Department (OPD)</p>
+    </div>
+
+    <div class="token-number-section">
+        <span>Your Token Number</span>
+        <h2><%= token.tokenNumber %></h2>
+    </div>
+
+    <div class="token-details">
+
+        <div class="token-detail-row">
+            <span>Patient Code</span>
+            <strong><%= token.patient ? token.patient.patientCode : '-' %></strong>
+        </div>
+
+        <div class="token-detail-row">
+            <span>Patient Name</span>
+            <strong><%= token.patient ? token.patient.name : 'N/A' %></strong>
+        </div>
+
+        <div class="token-detail-row">
+            <span>Phone</span>
+            <strong><%= token.patient ? token.patient.phone : 'N/A' %></strong>
+        </div>
+
+        <div class="token-detail-row">
+            <span>Doctor</span>
+            <strong><%= token.doctor ? token.doctor.name : 'N/A' %></strong>
+        </div>
+
+        <div class="token-detail-row">
+            <span>Department</span>
+            <strong><%= token.department ? token.department.name : 'N/A' %></strong>
+        </div>
+
+        <div class="token-detail-row">
+            <span>Visit Type</span>
+            <strong><%= token.visitType %></strong>
+        </div>
+
+        <div class="token-detail-row">
+            <span>Date</span>
+            <strong><%= new Date(token.createdAt).toLocaleDateString('en-PK') %></strong>
+        </div>
+
+        <div class="token-detail-row">
+            <span>Time</span>
+            <strong><%= new Date(token.createdAt).toLocaleTimeString('en-PK', {
+                hour: '2-digit',
+                minute: '2-digit'
+            }) %></strong>
+        </div>
+
+    </div>
+
+    <div class="token-footer">
+        <p>Please wait for your token to be called.</p>
+        <p><strong>Thank you for choosing MediCare!</strong></p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPD Dashboard | MediCare</title>
+
+    <link rel="stylesheet" href="/css/opd.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="opd-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="opd-sidebar">
+
+        <div class="opd-sidebar-brand">
+            <i class="fa-solid fa-hospital"></i>
+            <span>MediCare<span class="purple-dot">.</span></span>
+        </div>
+
+        <div class="opd-sidebar-label">OPD MANAGEMENT</div>
+
+        <a href="/opd/dashboard" class="opd-side-link active">
+            <i class="fa-solid fa-chart-pie"></i>
+            Dashboard
+        </a>
+
+        <a href="/opd/register" class="opd-side-link">
+            <i class="fa-solid fa-ticket"></i>
+            Generate Token
+        </a>
+
+        <a href="/opd/alltokens" class="opd-side-link">
+            <i class="fa-solid fa-list"></i>
+            All Tokens
+        </a>
+
+        <div class="opd-sidebar-bottom">
+            <div class="opd-staff-mini">
+                <div class="opd-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong><%= staff.name %></strong>
+                    <small>OPD Staff</small>
+                </div>
+            </div>
+
+            <a href="/opd/logout" class="opd-logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="opd-main">
+
+        <header class="opd-topbar">
+            <div>
+                <h1>OPD Dashboard</h1>
+                <p>Welcome back, <%= staff.name %>. Here's today's overview.</p>
+            </div>
+
+            <div class="opd-topbar-date">
+                <i class="fa-regular fa-calendar"></i>
+                <%= new Date().toLocaleDateString('en-PK', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }) %>
+            </div>
+        </header>
+
+        <!-- STATS -->
+        <section class="opd-stats-grid">
+
+            <div class="opd-stat-card">
+                <div class="opd-stat-icon purple">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+
+                <div class="opd-stat-info">
+                    <span>Today's Tokens</span>
+                    <h2><%= totalTokens %></h2>
+                </div>
+            </div>
+
+            <div class="opd-stat-card">
+                <div class="opd-stat-icon cyan">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+
+                <div class="opd-stat-info">
+                    <span>Waiting Patients</span>
+                    <h2><%= waitingTokens %></h2>
+                </div>
+            </div>
+
+            <div class="opd-stat-card">
+                <div class="opd-stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div class="opd-stat-info">
+                    <span>Completed</span>
+                    <h2><%= completedTokens %></h2>
+                </div>
+            </div>
+
+            <div class="opd-stat-card">
+                <div class="opd-stat-icon orange">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="opd-stat-info">
+                    <span>Registered Patients</span>
+                    <h2><%= totalPatients %></h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="opd-quick-actions">
+
+            <a href="/opd/register" class="opd-action-card">
+                <div class="opd-action-icon">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+
+                <div>
+                    <h3>Generate New Token</h3>
+                    <p>Register a patient visit and generate token.</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right action-arrow"></i>
+            </a>
+
+            <a href="/opd/alltokens" class="opd-action-card">
+                <div class="opd-action-icon cyan-action">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <div>
+                    <h3>View All Tokens</h3>
+                    <p>View today's and previous OPD records.</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right action-arrow"></i>
+            </a>
+
+        </section>
+
+        <!-- RECENT TOKENS -->
+        <section class="opd-recent-section">
+
+            <div class="opd-section-heading">
+                <div>
+                    <h2>Today's Recent Tokens</h2>
+                    <p>Latest patient visits registered today</p>
+                </div>
+
+                <a href="/opd/alltokens">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="opd-table-wrapper">
+
+                <table class="opd-table">
+
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (recentTokens.length === 0) { %>
+
+                            <tr>
+                                <td colspan="5" class="opd-empty">
+                                    No tokens generated today.
+                                </td>
+                            </tr>
+
+                        <% } %>
+
+                        <% recentTokens.forEach(token => { %>
+
+                            <tr>
+                                <td>
+                                    <span class="opd-token-badge">
+                                        #<%= token.tokenNumber %>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        <%= token.patient ? token.patient.name : 'Patient Deleted' %>
+                                    </strong>
+                                    <small class="opd-table-sub">
+                                        <%= token.patient ? token.patient.patientCode : '-' %>
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <%= token.doctor ? token.doctor.name : 'N/A' %>
+                                </td>
+
+                                <td>
+                                    <%= token.department ? token.department.name : 'N/A' %>
+                                </td>
+
+                                <td>
+                                    <span class="opd-status <%= token.status.toLowerCase().replace(' ', '-') %>">
+                                        <%= token.status %>
+                                    </span>
+                                </td>
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

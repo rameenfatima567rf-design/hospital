@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Portal Login | MediCare</title>
+    <link rel="stylesheet" href="/css/doctor.css">
+</head>
+<body>
+
+<div class="portal-login-page">
+
+    <div class="portal-login-card">
+
+        <a href="/" class="doctor-logo">Medi<span>Care</span></a>
+
+        <div class="login-icon">✚</div>
+
+        <span class="small-label">MEDICARE HOSPITAL</span>
+
+        <h1>Doctor Portal</h1>
+
+        <p class="login-subtitle">
+            Authorized medical staff access only
+        </p>
+
+        <% if (error) { %>
+            <div class="login-error"><%= error %></div>
+        <% } %>
+
+        <form action="/doctor/portal-login" method="POST">
+
+            <div class="form-group">
+                <label>Portal Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter portal email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Portal Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter portal password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="doctor-login-btn">
+                Access Doctor Portal →
+            </button>
+
+        </form>
+
+        <a href="/" class="back-doctors">← Back to Home</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

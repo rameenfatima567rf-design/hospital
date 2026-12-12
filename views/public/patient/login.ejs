@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login | MediCare</title>
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="patient-body">
+
+<header class="patient-navbar">
+    <a href="/" class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        Medi<span>Care</span>
+    </a>
+    <a href="/" class="back-home"><i class="fa-solid fa-arrow-left"></i> Home</a>
+</header>
+
+<section class="patient-auth-section login-section">
+
+    <div class="patient-auth-card login-card">
+
+        <div class="auth-heading">
+            <div class="auth-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <span>PATIENT PORTAL</span>
+            <h1>Welcome Back</h1>
+            <p>Login to access your healthcare account.</p>
+        </div>
+
+        <% if (error) { %>
+        <div class="auth-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <%= error %>
+        </div>
+        <% } %>
+
+        <form action="/patient/login" method="POST">
+            <div class="form-group">
+                <label>Email Address</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Login to Patient Portal <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <div class="auth-bottom">
+            Don't have an account?
+            <a href="/patient/register">Register Now</a>
+        </div>
+
+    </div>
+
+    <div class="login-side-info">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h2>Your Health.<br>Our Commitment.</h2>
+        <p>Access your patient information securely through MediCare Patient Portal.</p>
+    </div>
+
+</section>
+</body>
+</html>

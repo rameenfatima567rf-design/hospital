@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Login | MediCare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #101827;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #172438;
+            padding: 40px;
+            border: 1px solid #293c55;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px #0005;
+        }
+
+        .logo {
+            color: #38D9E6;
+            font-size: 27px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aab8ca;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #dce6f3;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 9px;
+            border: 1px solid #354963;
+            outline: none;
+            background: #101827;
+            color: white;
+        }
+
+        input:focus {
+            border-color: #38D9E6;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #38D9E6;
+            color: #101827;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #22c3d0;
+        }
+
+        .error {
+            background: #542c37;
+            color: #ffb8c5;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            color: #aab8ca;
+            text-decoration: none;
+            margin-top: 22px;
+            font-size: 13px;
+        }
+
+        .back:hover {
+            color: #38D9E6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">MediCare.</div>
+
+        <p class="subtitle">Pharmacy Management Portal</p>
+
+        <% if (error) { %>
+            <div class="error">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <form action="/pharmacy/login" method="POST">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter pharmacy email"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">
+                Login to Pharmacy
+            </button>
+
+        </form>
+
+        <a href="/" class="back">← Back to MediCare Home</a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine Bill | MediCare</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#101827;color:#fff;padding:30px}
+.bill{max-width:800px;margin:auto;background:#fff;color:#222;padding:40px;border-radius:12px}
+.header{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #38D9E6;padding-bottom:20px}
+.brand{font-size:27px;font-weight:bold;color:#147e91}
+.brand span{color:#333}
+.header-right{text-align:right;font-size:13px;color:#555}
+h2{margin:25px 0 15px}
+.patient{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#f3f7f9;padding:18px;border-radius:8px}
+.patient p{font-size:14px;margin:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:25px}
+th,td{padding:13px 10px;border-bottom:1px solid #ddd;text-align:left;font-size:14px}
+th{background:#edf5f7;color:#147e91}
+.right{text-align:right}
+.total-area{margin-top:20px;text-align:right}
+.grand{font-size:24px;color:#147e91;font-weight:bold;margin-top:10px}
+.note{margin-top:30px;border-top:1px solid #ddd;padding-top:20px;text-align:center;color:#666;font-size:13px}
+.actions{max-width:800px;margin:20px auto;display:flex;gap:12px}
+.btn{padding:12px 18px;border:0;border-radius:8px;text-decoration:none;cursor:pointer;font-weight:bold}
+.print{background:#38D9E6;color:#101827}
+.back{background:#263b55;color:#fff}
+@media print{
+    body{background:#fff;padding:0}
+    .bill{max-width:100%;border-radius:0;padding:20px}
+    .actions{display:none}
+}
+@media(max-width:600px){
+    body{padding:10px}
+    .bill{padding:20px}
+    .header{flex-direction:column}
+    .header-right{text-align:left}
+    .patient{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="bill">
+
+    <div class="header">
+        <div>
+            <div class="brand">Medi<span>Care</span></div>
+            <p>Hospital Pharmacy</p>
+            <p>Patient Medicine Billing</p>
+        </div>
+        <div class="header-right">
+            <h2>MEDICINE BILL</h2>
+            <p><strong>Bill No:</strong> <%= bill.billNumber || 'N/A' %></p>
+            <p><strong>Date:</strong> <%= bill.billedAt ? new Date(bill.billedAt).toLocaleString() : 'N/A' %></p>
+        </div>
+    </div>
+
+    <h2>Patient Details</h2>
+    <div class="patient">
+        <div>
+            <p><strong>Patient Name:</strong> <%= bill.patient?.name || 'N/A' %></p>
+            <p><strong>Patient Code:</strong> <%= bill.patient?.patientCode || 'N/A' %></p>
+        </div>
+        <div>
+            <p><strong>Doctor:</strong> <%= bill.doctor?.name || 'N/A' %></p>
+            <p><strong>Diagnosis:</strong> <%= bill.diagnosis || 'N/A' %></p>
+        </div>
+    </div>
+
+    <h2>Medicine Details</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Medicine</th>
+                <th class="right">Qty</th>
+                <th class="right">Unit Price</th>
+                <th class="right">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% (bill.billItems || []).forEach(item => { %>
+                <tr>
+                    <td><%= item.medicineName %></td>
+                    <td class="right"><%= item.quantity %></td>
+                    <td class="right">Rs. <%= Number(item.unitPrice || 0).toFixed(2) %></td>
+                    <td class="right">Rs. <%= Number(item.lineTotal || 0).toFixed(2) %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+    <div class="total-area">
+        <div class="grand">Total: Rs. <%= Number(bill.billTotal || 0).toFixed(2) %></div>
+    </div>
+
+    <div class="note">
+        Thank you for visiting MediCare Hospital.<br>
+        Please keep this bill for your records.
+    </div>
+
+</div>
+
+<div class="actions">
+    <button class="btn print" onclick="window.print()">Print Bill</button>
+    <a class="btn back" href="/pharmacy/bills">Back to All Bills</a>
+</div>
+
+</body>
+</html>

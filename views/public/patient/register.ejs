@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration | MediCare</title>
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="patient-body">
+
+<header class="patient-navbar">
+    <a href="/" class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        Medi<span>Care</span>
+    </a>
+    <a href="/" class="back-home"><i class="fa-solid fa-arrow-left"></i> Home</a>
+</header>
+
+<section class="patient-auth-section">
+    <div class="patient-auth-card register-card">
+
+        <div class="auth-heading">
+            <div class="auth-icon"><i class="fa-solid fa-hospital-user"></i></div>
+            <span>PATIENT PORTAL</span>
+            <h1>Create Your Account</h1>
+            <p>Register to access your personal healthcare portal.</p>
+        </div>
+
+        <% if (error) { %>
+        <div class="auth-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <%= error %>
+        </div>
+        <% } %>
+
+        <form action="/patient/register" method="POST">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="name" placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Father Name</label>
+                    <input type="text" name="fatherName" placeholder="Enter father name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone" placeholder="03XXXXXXXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" name="password" minlength="8" placeholder="Minimum 8 characters" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password *</label>
+                    <input type="password" name="confirmPassword" minlength="8" placeholder="Confirm password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <select name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth *</label>
+                    <input type="date" name="dateOfBirth" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Blood Group</label>
+                    <select name="bloodGroup">
+                        <option value="">Select Blood Group</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Address *</label>
+                    <textarea name="address" rows="3" placeholder="Enter complete address" required></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Create Patient Account <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <div class="auth-bottom">
+            Already have an account?
+            <a href="/patient/login">Login Here</a>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

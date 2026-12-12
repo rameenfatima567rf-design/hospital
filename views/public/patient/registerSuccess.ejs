@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful | MediCare</title>
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="patient-body">
+
+<header class="patient-navbar">
+    <a href="/" class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        Medi<span>Care</span>
+    </a>
+</header>
+
+<section class="success-section">
+    <div class="success-card">
+
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <span>REGISTRATION COMPLETED</span>
+        <h1>Account Created Successfully!</h1>
+
+        <p>Your patient account has been created. Save your Patient Code for future hospital visits.</p>
+
+        <div class="patient-code-box">
+            <small>Your Patient Code</small>
+            <h2><%= patientCode %></h2>
+        </div>
+
+        <p class="code-warning">
+            <i class="fa-solid fa-shield-halved"></i>
+            Keep your patient code safe.
+        </p>
+
+        <a href="/patient/login" class="auth-submit success-login-btn">
+            Login to Patient Portal <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <a href="/" class="success-home">Back to Home</a>
+
+    </div>
+</section>
+
+</body>
+</html>

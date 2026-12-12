@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate OPD Token | MediCare</title>
+
+    <link rel="stylesheet" href="/css/opd.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="opd-layout">
+
+    <aside class="opd-sidebar">
+
+        <div class="opd-sidebar-brand">
+            <i class="fa-solid fa-hospital"></i>
+            <span>MediCare<span class="purple-dot">.</span></span>
+        </div>
+
+        <div class="opd-sidebar-label">OPD MANAGEMENT</div>
+
+        <a href="/opd/dashboard" class="opd-side-link">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </a>
+
+        <a href="/opd/register" class="opd-side-link active">
+            <i class="fa-solid fa-ticket"></i> Generate Token
+        </a>
+
+        <a href="/opd/alltokens" class="opd-side-link">
+            <i class="fa-solid fa-list"></i> All Tokens
+        </a>
+
+        <div class="opd-sidebar-bottom">
+
+            <div class="opd-staff-mini">
+                <div class="opd-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong><%= staff.name %></strong>
+                    <small>OPD Staff</small>
+                </div>
+            </div>
+
+            <a href="/opd/logout" class="opd-logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="opd-main">
+
+        <header class="opd-topbar">
+
+            <div>
+                <h1>Generate OPD Token</h1>
+                <p>Register a patient visit and generate a token.</p>
+            </div>
+
+            <a href="/opd/dashboard" class="opd-back-button">
+                <i class="fa-solid fa-arrow-left"></i> Dashboard
+            </a>
+
+        </header>
+
+        <section class="opd-register-card">
+
+            <div class="opd-register-title">
+                <div class="opd-action-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+
+                <div>
+                    <h2>Patient Visit Registration</h2>
+                    <p>Search an existing registered patient to continue.</p>
+                </div>
+            </div>
+
+            <form action="/opd/generate-token" method="POST" id="tokenForm">
+
+                <!-- PATIENT SEARCH -->
+                <div class="opd-register-group">
+
+                    <label>Search Registered Patient *</label>
+
+                    <div class="opd-search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="patientSearch"
+                            placeholder="Patient code, name or phone..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div id="patientResults" class="opd-search-results"></div>
+
+                    <input type="hidden" name="patientId" id="patientId" required>
+
+                    <div id="selectedPatient" class="opd-selected-patient" style="display:none"></div>
+
+                    <p class="opd-hint">
+                        Only patients already registered in MediCare can be selected.
+                    </p>
+
+                </div>
+
+                <!-- DEPARTMENT -->
+                <div class="opd-register-group">
+
+                    <label for="departmentId">Department *</label>
+
+                    <select name="departmentId" id="departmentId" required>
+                        <option value="">Select Department</option>
+
+                        <% departments.forEach(department => { %>
+                            <option value="<%= department._id %>">
+                                <%= department.name %>
+                            </option>
+                        <% }) %>
+
+                    </select>
+
+                </div>
+
+                <!-- DOCTOR -->
+                <div class="opd-register-group">
+
+                    <label for="doctorId">Doctor *</label>
+
+                    <select name="doctorId" id="doctorId" required>
+                        <option value="">Select Doctor</option>
+
+                        <% doctors.forEach(doctor => { %>
+                            <option
+                                value="<%= doctor._id %>"
+                                data-department="<%= doctor.department ? doctor.department._id : '' %>"
+                            >
+                                <%= doctor.name %>
+                                <% if (doctor.department) { %>
+                                    - <%= doctor.department.name %>
+                                <% } %>
+                            </option>
+                        <% }) %>
+
+                    </select>
+
+                </div>
+
+                <!-- VISIT TYPE -->
+                <div class="opd-register-group">
+
+                    <label for="visitType">Visit Type</label>
+
+                    <select name="visitType" id="visitType">
+                        <option value="New">New Visit</option>
+                        <option value="Follow-up">Follow-up Visit</option>
+                    </select>
+
+                </div>
+
+                <!-- REASON -->
+                <div class="opd-register-group">
+
+                    <label for="reason">Reason / Symptoms</label>
+
+                    <textarea
+                        name="reason"
+                        id="reason"
+                        rows="4"
+                        placeholder="Patient symptoms or visit reason..."
+                    ></textarea>
+
+                </div>
+
+                <div class="opd-register-actions">
+
+                    <a href="/opd/dashboard" class="opd-cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="opd-generate-btn" id="generateBtn">
+                        <i class="fa-solid fa-ticket"></i>
+                        Generate Token
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+const patientSearch = document.getElementById('patientSearch');
+const patientResults = document.getElementById('patientResults');
+const patientIdInput = document.getElementById('patientId');
+const selectedPatientBox = document.getElementById('selectedPatient');
+
+let searchTimeout;
+
+patientSearch.addEventListener('input', function () {
+
+    clearTimeout(searchTimeout);
+
+    const search = this.value.trim();
+
+    patientIdInput.value = '';
+    selectedPatientBox.style.display = 'none';
+    patientResults.innerHTML = '';
+
+    if (search.length < 2) {
+        return;
+    }
+
+    searchTimeout = setTimeout(async () => {
+
+        try {
+
+            const response = await fetch(
+                '/opd/search-patients?search=' + encodeURIComponent(search)
+            );
+
+            const patients = await response.json();
+
+            patientResults.innerHTML = '';
+
+            if (!patients.length) {
+                patientResults.innerHTML = `
+                    <div class="opd-search-empty">
+                        No registered patient found.
+                    </div>
+                `;
+                return;
+            }
+
+            patients.forEach(patient => {
+
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'opd-patient-result';
+
+                const details = document.createElement('div');
+                details.className = 'opd-patient-result-info';
+
+                const name = document.createElement('strong');
+                name.textContent = patient.name;
+
+                const meta = document.createElement('small');
+                meta.textContent =
+                    patient.patientCode + ' · ' + patient.phone;
+
+                details.append(name, meta);
+
+                const selectIcon = document.createElement('i');
+                selectIcon.className = 'fa-solid fa-chevron-right';
+
+                item.append(details, selectIcon);
+
+                item.addEventListener('click', () => {
+
+                    patientIdInput.value = patient._id;
+                    patientSearch.value = patient.name;
+
+                    selectedPatientBox.innerHTML = '';
+
+                    const selectedName = document.createElement('strong');
+                    selectedName.textContent = patient.name;
+
+                    const selectedDetails = document.createElement('span');
+                    selectedDetails.textContent =
+                        patient.patientCode + ' · ' +
+                        patient.phone + ' · ' +
+                        patient.gender;
+
+                    selectedPatientBox.append(
+                        selectedName,
+                        selectedDetails
+                    );
+
+                    selectedPatientBox.style.display = 'flex';
+
+                    patientResults.innerHTML = '';
+
+                });
+
+                patientResults.appendChild(item);
+
+            });
+
+        } catch (error) {
+
+            patientResults.innerHTML = `
+                <div class="opd-search-empty">
+                    Patient search failed. Please try again.
+                </div>
+            `;
+
+        }
+
+    }, 300);
+
+});
+
+// Department wise doctor filtering
+
+const departmentSelect = document.getElementById('departmentId');
+const doctorSelect = document.getElementById('doctorId');
+
+departmentSelect.addEventListener('change', function () {
+
+    const selectedDepartment = this.value;
+
+    doctorSelect.value = '';
+
+    Array.from(doctorSelect.options).forEach(option => {
+
+        if (!option.value) {
+            option.hidden = false;
+            return;
+        }
+
+        option.hidden =
+            option.dataset.department !== selectedDepartment;
+
+    });
+
+});
+
+// Prevent token creation without selected patient
+
+document.getElementById('tokenForm').addEventListener('submit', function (e) {
+
+    if (!patientIdInput.value) {
+
+        e.preventDefault();
+
+        alert('Please search and select a registered patient first.');
+        patientSearch.focus();
+
+    }
+
+});
+</script>
+
+</body>
+</html>

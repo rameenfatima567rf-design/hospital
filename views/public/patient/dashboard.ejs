@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | MediCare</title>
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="patient-body">
+
+<header class="patient-navbar">
+    <a href="/" class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        Medi<span>Care</span>
+    </a>
+
+    <div class="dashboard-nav-right">
+        <span><i class="fa-solid fa-user-circle"></i> <%= patient.name %></span>
+        <a href="/patient/logout" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+    </div>
+</header>
+
+<section class="patient-dashboard">
+
+    <div class="dashboard-welcome">
+        <div>
+            <span>PATIENT PORTAL</span>
+            <h1>Welcome, <%= patient.name %>!</h1>
+            <p>Manage your personal healthcare information.</p>
+        </div>
+        <div class="welcome-icon">
+            <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+    </div>
+
+    <div class="patient-stat-grid">
+
+        <div class="patient-stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-id-card"></i></div>
+            <span>Patient Code</span>
+            <h3><%= patient.patientCode %></h3>
+        </div>
+
+        <div class="patient-stat-card">
+            <div class="stat-icon cyan"><i class="fa-solid fa-user"></i></div>
+            <span>Account Status</span>
+            <h3><%= patient.status %></h3>
+        </div>
+
+        <div class="patient-stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-droplet"></i></div>
+            <span>Blood Group</span>
+            <h3><%= patient.bloodGroup || 'Not Added' %></h3>
+        </div>
+
+    </div>
+
+    <div class="patient-profile-card">
+
+        <div class="profile-card-header">
+            <div>
+                <span>PERSONAL INFORMATION</span>
+                <h2>My Profile</h2>
+            </div>
+            <i class="fa-solid fa-address-card"></i>
+        </div>
+
+        <div class="profile-info-grid">
+
+            <div class="profile-info">
+                <label>Full Name</label>
+                <p><%= patient.name %></p>
+            </div>
+
+            <div class="profile-info">
+                <label>Father Name</label>
+                <p><%= patient.fatherName || 'Not Added' %></p>
+            </div>
+
+            <div class="profile-info">
+                <label>Email</label>
+                <p><%= patient.email || 'Not Added' %></p>
+            </div>
+
+            <div class="profile-info">
+                <label>Phone</label>
+                <p><%= patient.phone %></p>
+            </div>
+
+            <div class="profile-info">
+                <label>Gender</label>
+                <p><%= patient.gender %></p>
+            </div>
+
+            <div class="profile-info">
+                <label>Date of Birth</label>
+                <p><%= patient.dateOfBirth ? new Date(patient.dateOfBirth).toLocaleDateString() : 'Not Added' %></p>
+            </div>
+
+            <div class="profile-info">
+                <label>Blood Group</label>
+                <p><%= patient.bloodGroup || 'Not Added' %></p>
+            </div>
+
+            <div class="profile-info full-width">
+                <label>Address</label>
+                <p><%= patient.address %></p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="patient-coming-card">
+        <i class="fa-solid fa-calendar-check"></i>
+        <div>
+            <h3>Appointments & Medical History</h3>
+            <p>Your appointments and medical records will appear here when these modules are connected.</p>
+        </div>
+    </div>
+
+</section>
+
+<footer class="patient-dashboard-footer">
+    © 2026 MediCare Hospital. All Rights Reserved.
+</footer>
+
+</body>
+</html>

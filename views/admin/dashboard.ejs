@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | MediCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #101827;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 255px;
+    background: #172438;
+    padding: 28px 18px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    padding: 0 12px 30px;
+}
+
+.logo span {
+    color: #A78BFA;
+}
+
+.menu-title {
+    color: #8290a5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 12px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    color: #b7c3d5;
+    padding: 13px 14px;
+    margin: 5px 0;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #A78BFA;
+    color: #101827;
+}
+
+.menu a i {
+    width: 18px;
+    font-size: 15px;
+}
+
+.logout {
+    margin-top: 30px;
+    border-top: 1px solid #34445d;
+    padding-top: 20px;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.topbar p {
+    color: #9baac0;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.admin-info {
+    background: #202F45;
+    padding: 12px 17px;
+    border-radius: 10px;
+    color: #d8dff0;
+    font-size: 13px;
+}
+
+/* STATISTICS */
+.section-heading {
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #202F45;
+    border: 1px solid #34445d;
+    border-radius: 14px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #A78BFA;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #A78BFA22;
+    color: #A78BFA;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.stat-card h3 {
+    color: #9baac0;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-top: 9px;
+}
+
+/* MANAGEMENT CARDS */
+.management {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.manage-card {
+    background: #202F45;
+    border: 1px solid #34445d;
+    border-radius: 14px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.manage-card:hover {
+    transform: translateY(-4px);
+    border-color: #A78BFA;
+}
+
+.manage-card .icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #38D9E622;
+    color: #38D9E6;
+    font-size: 18px;
+    margin-bottom: 17px;
+}
+
+.manage-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.manage-card p {
+    color: #9baac0;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 40px;
+}
+
+.manage-card a {
+    display: inline-block;
+    margin-top: 17px;
+    color: #A78BFA;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.manage-card a:hover {
+    color: #38D9E6;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .management {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 9px;
+    }
+
+    .logo {
+        font-size: 0;
+        padding: 10px 5px 25px;
+    }
+
+    .logo span {
+        font-size: 23px;
+    }
+
+    .menu-title,
+    .menu a span {
+        display: none;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .menu a i {
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 20px 13px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .management {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">Medi<span>Care.</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="menu">
+
+            <a href="/admin/dashboard" class="active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/admin/departments">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+            <a href="/admin/doctors">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Doctors</span>
+            </a>
+
+            <a href="/admin/patients">
+                <i class="fa-solid fa-users"></i>
+                <span>Patients</span>
+            </a>
+
+            <a href="/admin/opd">
+                <i class="fa-solid fa-ticket"></i>
+                <span>OPD Tokens</span>
+            </a>
+
+            <a href="/admin/prescriptions">
+                <i class="fa-solid fa-file-prescription"></i>
+                <span>Prescriptions</span>
+            </a>
+
+            <a href="/admin/medicines">
+                <i class="fa-solid fa-pills"></i>
+                <span>Medicines</span>
+            </a>
+
+        </nav>
+
+        <div class="logout">
+            <nav class="menu">
+                <a href="/admin/logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome to MediCare Hospital Management System</p>
+            </div>
+
+            <div class="admin-info">
+                <i class="fa-solid fa-user-shield"></i>
+                <%= admin.email %>
+            </div>
+
+        </header>
+
+        <!-- STATISTICS -->
+        <h2 class="section-heading">Hospital Overview</h2>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <h3>Total Doctors</h3>
+                <h2><%= totalDoctors %></h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <h3>Total Departments</h3>
+                <h2><%= totalDepartments %></h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>Registered Patients</h3>
+                <h2><%= totalPatients %></h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+                <h3>Generated OPD Tokens</h3>
+                <h2><%= totalOPDTokens %></h2>
+            </div>
+
+        </section>
+
+        <!-- MANAGEMENT -->
+        <h2 class="section-heading">Hospital Management</h2>
+
+        <section class="management">
+
+            <div class="manage-card">
+                <div class="icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <h3>Departments</h3>
+                <p>Add and manage hospital departments and their details.</p>
+                <a href="/admin/departments">Manage Departments →</a>
+            </div>
+
+            <div class="manage-card">
+                <div class="icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <h3>Doctors</h3>
+                <p>Add doctors, upload profile images and manage doctor accounts.</p>
+                <a href="/admin/doctors">Manage Doctors →</a>
+            </div>
+
+            <div class="manage-card">
+                <div class="icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>Patients</h3>
+                <p>View registered patients, patient codes and their profiles.</p>
+                <a href="/admin/patients">View Patients →</a>
+            </div>
+
+            <div class="manage-card">
+                <div class="icon">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+                <h3>OPD Tokens</h3>
+                <p>View OPD token records generated through the OPD portal.</p>
+                <a href="/admin/opd">View OPD Records →</a>
+            </div>
+
+            <div class="manage-card">
+                <div class="icon">
+                    <i class="fa-solid fa-file-prescription"></i>
+                </div>
+                <h3>Prescriptions</h3>
+                <p>View doctor prescriptions and patient medical instructions.</p>
+                <a href="/admin/prescriptions">View Prescriptions →</a>
+            </div>
+
+            <div class="manage-card">
+                <div class="icon">
+                    <i class="fa-solid fa-pills"></i>
+                </div>
+                <h3>Medicines</h3>
+                <p>Add medicines, manage stock, prices and expiry dates.</p>
+                <a href="/admin/medicines">Manage Medicines →</a>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

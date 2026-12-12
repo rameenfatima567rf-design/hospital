@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispense Prescription | MediCare</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#101827;color:#fff;padding:30px}
+.container{max-width:1050px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:25px}
+.top h1{font-size:28px}
+.top p{color:#9eafc3;margin-top:8px}
+.btn{display:inline-block;padding:11px 17px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-weight:bold}
+.back{background:#263b55;color:#38D9E6}
+.card{background:#172438;border:1px solid #293c55;border-radius:14px;padding:23px;margin-bottom:20px}
+.card h2{color:#38D9E6;margin-bottom:18px;font-size:20px}
+.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.detail{background:#101827;padding:15px;border-radius:9px}
+.detail small{color:#9eafc3;display:block;margin-bottom:8px}
+.detail strong{font-size:15px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #293c55}
+th{color:#38D9E6;font-size:13px}
+td{color:#c4d0df;font-size:14px}
+.table-wrap{overflow-x:auto}
+.total{text-align:right;font-size:23px;font-weight:bold;color:#38D9E6;margin-top:22px}
+.dispense{background:#38D9E6;color:#101827;font-size:16px}
+.dispense:hover{background:#25bdca}
+.warning{color:#facc15;background:#493b1c;padding:13px;border-radius:8px;margin-top:15px}
+@media(max-width:600px){body{padding:15px}.card{padding:15px}th,td{padding:10px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="top">
+    <div>
+        <h1>Prescription Details</h1>
+        <p>Review medicines and prepare patient bill</p>
+    </div>
+    <a href="/pharmacy/prescriptions" class="btn back">← Back</a>
+</div>
+
+<div class="card">
+<h2>Patient Information</h2>
+<div class="details">
+    <div class="detail">
+        <small>Patient Name</small>
+        <strong><%= prescription.patient?.name || 'N/A' %></strong>
+    </div>
+    <div class="detail">
+        <small>Doctor</small>
+        <strong><%= prescription.doctor?.name || 'N/A' %></strong>
+    </div>
+    <div class="detail">
+        <small>Prescription Date</small>
+        <strong><%= prescription.prescriptionDate ? new Date(prescription.prescriptionDate).toLocaleDateString() : 'N/A' %></strong>
+    </div>
+    <div class="detail">
+        <small>Diagnosis</small>
+        <strong><%= prescription.diagnosis || 'N/A' %></strong>
+    </div>
+</div>
+</div>
+
+<div class="card">
+<h2>Prescribed Medicines</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Medicine</th>
+<th>Dosage</th>
+<th>Frequency</th>
+<th>Duration</th>
+<th>Qty</th>
+<th>Stock</th>
+<th>Price</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<% let total = 0; %>
+<% prescription.medicines.forEach(item => { 
+    const med = item.medicine;
+    const price = med ? Number(med.sellingPrice || 0) : 0;
+    const line = price * item.quantity;
+    total += line;
+%>
+<tr>
+<td><%= med?.name || 'Medicine unavailable' %></td>
+<td><%= item.dosage %></td>
+<td><%= item.frequency %></td>
+<td><%= item.duration %></td>
+<td><%= item.quantity %></td>
+<td><%= med?.stock ?? 0 %></td>
+<td>Rs. <%= price.toFixed(2) %></td>
+<td>Rs. <%= line.toFixed(2) %></td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+</div>
+
+<div class="total">Bill Total: Rs. <%= total.toFixed(2) %></div>
+
+<div class="warning">
+    Please verify medicine quantity and stock before dispensing.
+</div>
+
+<form action="/pharmacy/prescription/dispense/<%= prescription._id %>" method="POST" style="margin-top:22px" onsubmit="return confirm('Confirm dispensing medicines and generate bill?')">
+    <button class="btn dispense" type="submit">Dispense Medicines & Generate Bill</button>
+</form>
+</div>
+
+</div>
+</body>
+</html>

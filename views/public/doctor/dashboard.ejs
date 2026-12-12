@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | MediCare</title>
+    <link rel="stylesheet" href="/css/doctor.css">
+</head>
+<body>
+
+<div class="doctor-dashboard">
+
+    <aside class="doctor-sidebar">
+
+        <a href="/doctor/dashboard" class="doctor-logo">
+            Medi<span>Care</span>
+        </a>
+
+        <p class="sidebar-label">DOCTOR MENU</p>
+
+        <a href="/doctor/dashboard" class="sidebar-link active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <button type="button" class="sidebar-link"
+            onclick="showSection('recent-tokens')">
+            <span>♙</span> My OPD Patients
+        </button>
+
+        <button type="button" class="sidebar-link"
+            onclick="showSection('recent-tokens')">
+            <span>▤</span> OPD Tokens
+        </button>
+
+        <div class="sidebar-bottom">
+            <a href="/doctor/logout" class="sidebar-link logout-link">
+                <span>↪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="doctor-main">
+
+        <header class="dashboard-header">
+            <div>
+                <span class="small-label">MEDICARE DOCTOR PORTAL</span>
+                <h1>Doctor Dashboard</h1>
+            </div>
+
+            <div class="doctor-welcome">
+                <div class="welcome-avatar">
+                    <%= doctor.name.charAt(0).toUpperCase() %>
+                </div>
+                <div>
+                    <strong>Dr. <%= doctor.name %></strong>
+                    <small><%= doctor.department %></small>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2>Welcome, Dr. <%= doctor.name %></h2>
+            <p>
+                <%= doctor.specialization %> ·
+                <%= doctor.department %>
+            </p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Today's Total Tokens</span>
+                <h2><%= totalTokens %></h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Waiting Patients</span>
+                <h2><%= waitingTokens %></h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Completed Patients</span>
+                <h2><%= completedTokens %></h2>
+            </div>
+
+        </section>
+
+        <section class="table-section" id="recent-tokens">
+
+            <div class="table-heading">
+                <div>
+                    <h2>My OPD Patients & Tokens</h2>
+                    <p>Patients assigned to your doctor account</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Patient</th>
+                            <th>Patient Code</th>
+                            <th>Department</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (recentTokens.length > 0) { %>
+
+                            <% recentTokens.forEach(token => { %>
+                                <tr>
+                                    <td>
+                                        <strong>#<%= token.tokenNumber %></strong>
+                                    </td>
+
+                                    <td>
+                                        <%= token.patient?.name || 'N/A' %>
+                                    </td>
+
+                                    <td>
+                                        <%= token.patient?.patientCode || 'N/A' %>
+                                    </td>
+
+                                    <td>
+                                        <%= token.department?.name || 'N/A' %>
+                                    </td>
+
+                                    <td>
+                                        <%= new Date(token.tokenDate).toLocaleDateString() %>
+                                    </td>
+
+                                    <td>
+                                        <span class="token-status">
+                                            <%= token.status %>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <% if (token.status !== 'Cancelled') { %>
+                                            <a
+                                                href="/doctor/checkup/<%= token._id %>"
+                                                class="doctor-action-btn">
+                                                <%= token.status === 'Completed'
+                                                    ? 'View Checkup'
+                                                    : 'Start Checkup' %>
+                                            </a>
+                                        <% } else { %>
+                                            <span>Cancelled</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+
+                        <% } else { %>
+
+                            <tr>
+                                <td colspan="7" class="empty-table">
+                                    No OPD patients assigned yet.
+                                </td>
+                            </tr>
+
+                        <% } %>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    function showSection(id) {
+        const section = document.getElementById(id);
+
+        if (section) {
+            section.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    }
+</script>
+
+</body>
+</html>

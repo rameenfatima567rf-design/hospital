@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Checkup | MediCare</title>
+
+    <link rel="stylesheet" href="/css/doctor.css">
+
+    <style>
+        .checkup-container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .checkup-card {
+            background: #202F45;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+        }
+
+        .checkup-card h2 {
+            margin: 0 0 20px;
+            color: #fff;
+        }
+
+        .patient-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: #172438;
+            padding: 15px;
+            border-radius: 9px;
+            color: #fff;
+        }
+
+        .info-box small {
+            display: block;
+            color: #aab6c5;
+            margin-bottom: 6px;
+        }
+
+        .checkup-card label {
+            display: block;
+            color: #dbe5f2;
+            margin: 15px 0 7px;
+        }
+
+        .checkup-card input,
+        .checkup-card textarea,
+        .checkup-card select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 7px;
+            border: 1px solid #40516a;
+            background: #101827;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .checkup-card textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .medicine-row {
+            border: 1px solid #40516a;
+            padding: 16px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .medicine-row h3 {
+            color: #38D9E6;
+            margin: 0 0 12px;
+        }
+
+        .medicine-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .checkup-btn {
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            cursor: pointer;
+            background: #38D9E6;
+            color: #101827;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .checkup-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .remove-btn {
+            background: #b83245;
+            color: white;
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .empty-message {
+            background: #3a2631;
+            color: #ffb8c2;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .no-medicines {
+            color: #ffb8c2;
+            margin-top: 10px;
+        }
+
+        @media(max-width:650px) {
+            .patient-info,
+            .medicine-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkup-container {
+                padding: 12px;
+            }
+
+            .checkup-card {
+                padding: 17px;
+            }
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="checkup-container">
+
+    <a href="/doctor/dashboard" class="checkup-btn no-print">
+        ← Back to Dashboard
+    </a>
+
+    <h1 style="color:white;">Patient Checkup</h1>
+
+    <!-- PATIENT INFORMATION -->
+
+    <section class="checkup-card">
+
+        <h2>OPD Patient Information</h2>
+
+        <div class="patient-info">
+
+            <div class="info-box">
+                <small>Patient Name</small>
+                <strong><%= opd.patient?.name || 'N/A' %></strong>
+            </div>
+
+            <div class="info-box">
+                <small>Patient Code</small>
+                <strong><%= opd.patient?.patientCode || 'N/A' %></strong>
+            </div>
+
+            <div class="info-box">
+                <small>OPD Token</small>
+                <strong>#<%= opd.tokenNumber %></strong>
+            </div>
+
+            <div class="info-box">
+                <small>Department</small>
+                <strong><%= opd.department?.name || 'N/A' %></strong>
+            </div>
+
+            <div class="info-box">
+                <small>Visit Type</small>
+                <strong><%= opd.visitType %></strong>
+            </div>
+
+            <div class="info-box">
+                <small>Token Date</small>
+                <strong>
+                    <%= new Date(opd.tokenDate).toLocaleDateString() %>
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHECKUP FORM -->
+
+    <form
+        action="/doctor/prescription/save/<%= opd._id %>"
+        method="POST"
+        id="prescriptionForm"
+    >
+
+        <section class="checkup-card">
+
+            <h2>Patient Checkup</h2>
+
+            <label>Patient Complaints / Symptoms</label>
+
+            <textarea
+                name="complaints"
+                placeholder="Write patient's complaints and symptoms"
+            ><%= opd.reason || '' %></textarea>
+
+
+            <label>Diagnosis *</label>
+
+            <textarea
+                name="diagnosis"
+                placeholder="Enter doctor's diagnosis"
+                required
+            ></textarea>
+
+
+            <label>Doctor Notes</label>
+
+            <textarea
+                name="notes"
+                placeholder="Additional medical advice or follow-up instructions"
+            ></textarea>
+
+        </section>
+
+
+        <!-- PRESCRIPTION MEDICINES -->
+
+        <section class="checkup-card">
+
+            <h2>Prescription Medicines</h2>
+
+            <% if (!medicines || medicines.length === 0) { %>
+
+                <div class="empty-message">
+                    No medicines available. Please add medicines from
+                    Admin Panel → Medicines and make sure their status is Active.
+                </div>
+
+            <% } %>
+
+            <div id="medicine-list">
+
+                <div class="medicine-row">
+
+                    <h3 class="medicine-heading">Medicine 1</h3>
+
+                    <div class="medicine-grid">
+
+                        <!-- MEDICINE DROPDOWN -->
+
+                        <div>
+
+                            <label>Medicine *</label>
+
+                            <select
+                                name="medicine"
+                                required
+                                <%= !medicines || medicines.length === 0 ? 'disabled' : '' %>
+                            >
+
+                                <option value="">Select Medicine</option>
+
+                                <% if (medicines && medicines.length > 0) { %>
+
+                                    <% medicines.forEach(med => { %>
+
+                                        <option value="<%= med._id %>">
+                                            <%= med.name %>
+                                            - Stock: <%= med.stock %>
+                                            <%= med.unit || '' %>
+                                        </option>
+
+                                    <% }) %>
+
+                                <% } %>
+
+                            </select>
+
+                        </div>
+
+
+                        <div>
+                            <label>Dosage *</label>
+
+                            <input
+                                type="text"
+                                name="dosage"
+                                placeholder="e.g. 1 tablet"
+                                required
+                            >
+                        </div>
+
+
+                        <div>
+                            <label>Frequency *</label>
+
+                            <input
+                                type="text"
+                                name="frequency"
+                                placeholder="e.g. Twice daily"
+                                required
+                            >
+                        </div>
+
+
+                        <div>
+                            <label>Duration *</label>
+
+                            <input
+                                type="text"
+                                name="duration"
+                                placeholder="e.g. 5 days"
+                                required
+                            >
+                        </div>
+
+
+                        <div>
+                            <label>Quantity *</label>
+
+                            <input
+                                type="number"
+                                name="quantity"
+                                min="1"
+                                value="1"
+                                required
+                            >
+                        </div>
+
+
+                        <div>
+                            <label>Medicine Instructions</label>
+
+                            <input
+                                type="text"
+                                name="instructions"
+                                placeholder="e.g. After meal"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="remove-btn"
+                        onclick="removeMedicine(this)"
+                        style="display:none;"
+                    >
+                        Remove Medicine
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="checkup-btn no-print"
+                onclick="addMedicine()"
+                <%= !medicines || medicines.length === 0 ? 'disabled' : '' %>
+            >
+                + Add Another Medicine
+            </button>
+
+        </section>
+
+
+        <button
+            type="submit"
+            class="checkup-btn no-print"
+            <%= !medicines || medicines.length === 0 ? 'disabled' : '' %>
+        >
+            Save Prescription & Continue to Print
+        </button>
+
+    </form>
+
+</div>
+
+
+<script>
+
+    // ==================================
+    // ADD ANOTHER MEDICINE
+    // ==================================
+
+    function addMedicine() {
+
+        const list = document.getElementById('medicine-list');
+
+        const first = list.querySelector('.medicine-row');
+
+        const copy = first.cloneNode(true);
+
+        // Reset all input fields
+        copy.querySelectorAll('input').forEach(input => {
+
+            if (input.name === 'quantity') {
+                input.value = 1;
+            } else {
+                input.value = '';
+            }
+
+        });
+
+        // Reset medicine dropdown
+        copy.querySelector('select').selectedIndex = 0;
+
+        // Add new row
+        list.appendChild(copy);
+
+        updateMedicineRows();
+
+    }
+
+
+    // ==================================
+    // REMOVE MEDICINE
+    // ==================================
+
+    function removeMedicine(button) {
+
+        const rows = document.querySelectorAll('.medicine-row');
+
+        if (rows.length <= 1) {
+            return;
+        }
+
+        button.closest('.medicine-row').remove();
+
+        updateMedicineRows();
+
+    }
+
+
+    // ==================================
+    // UPDATE MEDICINE NUMBERS
+    // ==================================
+
+    function updateMedicineRows() {
+
+        const rows = document.querySelectorAll('.medicine-row');
+
+        rows.forEach((row, index) => {
+
+            row.querySelector('.medicine-heading').textContent =
+                'Medicine ' + (index + 1);
+
+            const removeButton = row.querySelector('.remove-btn');
+
+            removeButton.style.display =
+                rows.length > 1 ? 'inline-block' : 'none';
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

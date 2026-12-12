@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicines Management | MediCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{background:#101827;color:white}
+.layout{display:flex;min-height:100vh;width:100%}
+
+.sidebar{width:250px;min-width:250px;background:#172438;padding:25px 16px;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:10}
+.logo{font-size:23px;font-weight:800;margin:5px 12px 35px}
+.logo span{color:#A78BFA}
+.menu-title{color:#8291a8;font-size:10px;font-weight:700;margin:25px 12px 12px;text-transform:uppercase;letter-spacing:1px}
+.nav a{display:flex;align-items:center;gap:13px;padding:13px 14px;margin:5px 0;border-radius:8px;color:#bdc9d9;text-decoration:none;font-size:13px;transition:.2s}
+.nav a:hover,.nav a.active{background:#2d3b53;color:#A78BFA}
+.nav a i{width:18px;text-align:center}
+
+.main{margin-left:250px;width:calc(100% - 250px);min-width:0;padding:30px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.header h1{font-size:27px}
+.header p{font-size:13px;color:#9eacc0;margin-top:7px}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:23px}
+.stat{background:#202f45;border:1px solid #34445d;padding:20px;border-radius:13px}
+.stat-icon{width:40px;height:40px;border-radius:10px;background:#34445d;color:#A78BFA;display:flex;align-items:center;justify-content:center;margin-bottom:13px}
+.stat h3{font-size:24px;margin-bottom:6px}
+.stat p{font-size:12px;color:#9eacc0}
+
+.card{background:#202f45;border:1px solid #34445d;padding:23px;border-radius:14px;margin-bottom:22px;min-width:0}
+.card h2{font-size:18px;margin-bottom:20px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-size:12px;color:#bdc9d9}
+.field input,.field select,.field textarea{width:100%;padding:12px;background:#172438;color:white;border:1px solid #40516a;border-radius:8px;outline:none;font-size:12px}
+.field select option{background:#172438}
+.field textarea{min-height:75px;resize:vertical}
+
+.form-actions{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.save-btn{background:#A78BFA;color:#101827;border:0;padding:12px 19px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.cancel-btn{color:#38D9E6;text-decoration:none;font-size:12px}
+
+.search{width:100%;max-width:350px;padding:12px;background:#172438;color:white;border:1px solid #40516a;border-radius:8px;outline:none;margin-bottom:18px;font-size:12px}
+.table-wrap{width:100%;max-width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:14px 10px;border-bottom:1px solid #34445d;text-align:left;font-size:12px}
+th{color:#9eacc0;font-weight:600}
+td{color:#e2e8f0}
+.sub{display:block;font-size:10px;color:#9eacc0;margin-top:5px}
+.stock{padding:6px 9px;border-radius:20px;font-size:10px;white-space:nowrap}
+.in-stock{background:#174b3c;color:#70e0b4}
+.low-stock{background:#55451d;color:#ffdc78}
+.out-stock{background:#542b39;color:#ffb6c5}
+.status{padding:6px 9px;border-radius:20px;font-size:10px}
+.active{background:#174b3c;color:#70e0b4}
+.inactive{background:#542b39;color:#ffb6c5}
+.action{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;border-radius:6px;text-decoration:none;cursor:pointer;margin-right:4px}
+.edit{background:#173e59;color:#73cfff}
+.delete{background:#542b39;color:#ffb6c5}
+.empty{text-align:center;padding:30px;color:#9eacc0}
+
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+.sidebar{width:65px;min-width:65px;padding:20px 8px}
+.logo{font-size:0;margin:10px 8px 35px}
+.logo span{font-size:20px}
+.nav a{justify-content:center;padding:14px 5px}
+.nav a span,.menu-title{display:none}
+.main{margin-left:65px;width:calc(100% - 65px);padding:15px}
+.header h1{font-size:22px}
+.stats{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}
+.card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">Medi<span>Care.</span></div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <nav class="nav">
+        <a href="/admin/dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a href="/admin/departments"><i class="fa-solid fa-hospital"></i><span>Departments</span></a>
+        <a href="/admin/doctors"><i class="fa-solid fa-user-doctor"></i><span>Doctors</span></a>
+        <a href="/admin/patients"><i class="fa-solid fa-users"></i><span>Patients</span></a>
+        <a href="/admin/opd"><i class="fa-solid fa-ticket"></i><span>OPD Management</span></a>
+        <a href="/admin/prescriptions"><i class="fa-solid fa-prescription"></i><span>Prescriptions</span></a>
+        <a href="/admin/medicines" class="active"><i class="fa-solid fa-pills"></i><span>Medicines</span></a>
+    </nav>
+
+    <div class="menu-title">Account</div>
+
+    <nav class="nav">
+        <a href="/admin/settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a href="/admin/logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+    </nav>
+</aside>
+
+
+<main class="main">
+
+    <div class="header">
+        <div>
+            <h1>Medicines Management</h1>
+            <p>Manage medicines, prices, expiry dates and pharmacy stock</p>
+        </div>
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-icon"><i class="fa-solid fa-pills"></i></div>
+            <h3><%= medicines.length %></h3>
+            <p>Total Medicines</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3><%= medicines.filter(m => m.status === 'Active').length %></h3>
+            <p>Active Medicines</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3><%= medicines.filter(m => Number(m.stock) <= 10).length %></h3>
+            <p>Low / Out of Stock</p>
+        </div>
+
+    </div>
+
+
+    <!-- ADD / EDIT FORM -->
+
+    <div class="card">
+
+        <h2>
+            <%= editMedicine ? 'Edit Medicine' : 'Add New Medicine' %>
+        </h2>
+
+        <form
+            action="<%= editMedicine ? '/admin/medicines/update/' + editMedicine._id : '/admin/medicines/add' %>"
+            method="POST"
+        >
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Medicine Name *</label>
+                    <input type="text" name="name"
+                        value="<%= editMedicine?.name || '' %>"
+                        placeholder="Enter medicine name" required>
+                </div>
+
+                <div class="field">
+                    <label>Generic Name</label>
+                    <input type="text" name="genericName"
+                        value="<%= editMedicine?.genericName || '' %>"
+                        placeholder="Enter generic name">
+                </div>
+
+                <div class="field">
+                    <label>Category *</label>
+                    <select name="category" required>
+                        <option value="">Select Category</option>
+                        <% ['Tablet','Capsule','Syrup','Injection','Drops','Cream','Other'].forEach(category => { %>
+                            <option value="<%= category %>"
+                                <%= editMedicine?.category === category ? 'selected' : '' %>>
+                                <%= category %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Manufacturer</label>
+                    <input type="text" name="manufacturer"
+                        value="<%= editMedicine?.manufacturer || '' %>"
+                        placeholder="Manufacturer name">
+                </div>
+
+                <div class="field">
+                    <label>Batch Number</label>
+                    <input type="text" name="batchNumber"
+                        value="<%= editMedicine?.batchNumber || '' %>"
+                        placeholder="Batch number">
+                </div>
+
+                <div class="field">
+                    <label>Expiry Date *</label>
+                    <input type="date" name="expiryDate"
+                        value="<%= editMedicine?.expiryDate ? new Date(editMedicine.expiryDate).toISOString().slice(0,10) : '' %>"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label>Purchase Price (Rs.) *</label>
+                    <input type="number" name="purchasePrice" min="0" step="0.01"
+                        value="<%= editMedicine?.purchasePrice ?? '' %>"
+                        placeholder="Purchase price" required>
+                </div>
+
+                <div class="field">
+                    <label>Selling Price (Rs.) *</label>
+                    <input type="number" name="sellingPrice" min="0" step="0.01"
+                        value="<%= editMedicine?.sellingPrice ?? '' %>"
+                        placeholder="Selling price" required>
+                </div>
+
+                <div class="field">
+                    <label>Available Stock *</label>
+                    <input type="number" name="stock" min="0"
+                        value="<%= editMedicine?.stock ?? 0 %>"
+                        placeholder="Stock quantity" required>
+                </div>
+
+                <div class="field">
+                    <label>Unit</label>
+                    <select name="unit">
+                        <% ['Tablet','Capsule','Bottle','Injection','Pack','Tube','Piece'].forEach(unit => { %>
+                            <option value="<%= unit %>"
+                                <%= (editMedicine?.unit || 'Tablet') === unit ? 'selected' : '' %>>
+                                <%= unit %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Status</label>
+                    <select name="status">
+                        <option value="Active" <%= editMedicine?.status === 'Active' || !editMedicine ? 'selected' : '' %>>Active</option>
+                        <option value="Inactive" <%= editMedicine?.status === 'Inactive' ? 'selected' : '' %>>Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="save-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <%= editMedicine ? 'Update Medicine' : 'Save Medicine' %>
+                </button>
+
+                <% if (editMedicine) { %>
+                    <a href="/admin/medicines" class="cancel-btn">Cancel Edit</a>
+                <% } %>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- MEDICINES TABLE -->
+
+    <div class="card">
+
+        <h2>All Medicines</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search"
+            placeholder="Search medicine, category, manufacturer..."
+        >
+
+        <div class="table-wrap">
+
+            <table id="medicineTable">
+
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Category</th>
+                        <th>Batch</th>
+                        <th>Expiry</th>
+                        <th>Purchase</th>
+                        <th>Selling</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if (medicines.length === 0) { %>
+                        <tr>
+                            <td colspan="9" class="empty">No medicines added yet.</td>
+                        </tr>
+                    <% } %>
+
+                    <% medicines.forEach(medicine => { %>
+
+                        <tr>
+
+                            <td>
+                                <strong><%= medicine.name %></strong>
+                                <span class="sub"><%= medicine.genericName || 'No generic name' %></span>
+                            </td>
+
+                            <td><%= medicine.category %></td>
+
+                            <td><%= medicine.batchNumber || 'N/A' %></td>
+
+                            <td>
+                                <%= medicine.expiryDate ? new Date(medicine.expiryDate).toLocaleDateString('en-PK') : 'N/A' %>
+                            </td>
+
+                            <td>Rs. <%= medicine.purchasePrice %></td>
+
+                            <td>Rs. <%= medicine.sellingPrice %></td>
+
+                            <td>
+                                <span class="stock <%= medicine.stock <= 0 ? 'out-stock' : medicine.stock <= 10 ? 'low-stock' : 'in-stock' %>">
+                                    <%= medicine.stock %> <%= medicine.unit %>
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="status <%= medicine.status === 'Active' ? 'active' : 'inactive' %>">
+                                    <%= medicine.status %>
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="/admin/medicines/edit/<%= medicine._id %>"
+                                   class="action edit" title="Edit">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+                                <form action="/admin/medicines/delete/<%= medicine._id %>"
+                                      method="POST"
+                                      style="display:inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this medicine?')">
+
+                                    <button type="submit" class="action delete" title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+</div>
+
+
+<script>
+const searchInput = document.getElementById('searchInput');
+const rows = document.querySelectorAll('#medicineTable tbody tr');
+
+searchInput.addEventListener('input', function() {
+
+    const value = this.value.toLowerCase();
+
+    rows.forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? '' : 'none';
+    });
+
+});
+</script>
+
+</body>
+</html>

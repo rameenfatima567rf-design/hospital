@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPD Login | MediCare</title>
+
+    <link rel="stylesheet" href="/css/opd.css">
+    <link rel="stylesheet" href="/css/public.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="opd-login-wrapper">
+
+    <div class="opd-login-card">
+
+        <div class="opd-login-brand">
+            <div class="opd-brand-icon">
+                <i class="fa-solid fa-hospital"></i>
+            </div>
+
+            <h2>MediCare<span>.</span></h2>
+            <p>Outpatient Department Portal</p>
+        </div>
+
+        <div class="opd-login-heading">
+            <h1>Welcome Back!</h1>
+            <p>Login to manage patients & generate tokens.</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="opd-error">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <%= error %>
+            </div>
+        <% } %>
+
+        <form action="/opd/login" method="POST">
+
+            <div class="opd-form-group">
+                <label>Email Address</label>
+
+                <div class="opd-input-box">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="opd-form-group">
+                <label>Password</label>
+
+                <div class="opd-input-box">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <button type="submit" class="opd-login-btn">
+                Login to OPD Portal
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <a href="/" class="opd-back-home">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Main Website
+        </a>
+
+        <div class="opd-login-footer">
+            <i class="fa-solid fa-shield-halved"></i>
+            Authorized OPD staff only
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

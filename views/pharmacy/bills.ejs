@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Bills | MediCare</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#101827;color:#fff;overflow-x:hidden}
+.sidebar{width:245px;height:100vh;position:fixed;left:0;top:0;background:#172438;padding:28px 18px;border-right:1px solid #293c55}
+.logo{color:#38D9E6;font-size:25px;font-weight:bold;padding:0 12px 35px}
+.nav a{display:block;text-decoration:none;color:#b5c2d2;padding:14px;margin-bottom:8px;border-radius:9px;transition:.2s}
+.nav a:hover,.nav a.active{background:#263b55;color:#38D9E6}
+.main{margin-left:245px;padding:35px;width:calc(100% - 245px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.topbar p{color:#9eafc3;margin-top:8px}
+.logout{background:#263b55;color:#ff9da8;text-decoration:none;padding:11px 18px;border-radius:8px}
+.summary{background:linear-gradient(135deg,#172438,#203650);border:1px solid #293c55;padding:24px;border-radius:13px;margin-bottom:24px}
+.summary h3{color:#38D9E6;margin-bottom:8px}
+.summary p{color:#aab8ca;line-height:1.6}
+.table-box{background:#172438;border:1px solid #293c55;padding:22px;border-radius:14px;width:100%;overflow-x:auto}
+.search{width:100%;max-width:350px;padding:12px;border-radius:8px;border:1px solid #40536b;background:#101827;color:white;outline:none;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;min-width:800px}
+th,td{padding:15px 12px;text-align:left;border-bottom:1px solid #293c55}
+th{color:#38D9E6;font-size:13px;white-space:nowrap}
+td{color:#c4d0df;font-size:14px}
+.total{color:#38D9E6;font-weight:bold;white-space:nowrap}
+.status{background:#173e37;color:#4ade80;padding:6px 10px;border-radius:20px;font-size:12px}
+.view{display:inline-block;background:#263b55;color:#38D9E6;padding:8px 13px;border-radius:7px;text-decoration:none}
+.empty{text-align:center;padding:35px;color:#9eafc3}
+@media(max-width:750px){.sidebar{position:relative;width:100%;height:auto}.main{margin:0;width:100%;padding:20px}.topbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">MediCare.</div>
+    <nav class="nav">
+        <a href="/pharmacy/dashboard">Dashboard</a>
+        <a href="/pharmacy/medicines">All Medicines</a>
+        <a href="/pharmacy/prescriptions">Pending Prescriptions</a>
+        <a href="/pharmacy/bills" class="active">All Bills</a>
+        <a href="/pharmacy/logout">Logout</a>
+    </nav>
+</aside>
+
+<main class="main">
+    <div class="topbar">
+        <div>
+            <h1>All Bills</h1>
+            <p>Welcome, <%= pharmacy.name %> — Pharmacy billing records</p>
+        </div>
+        <a href="/pharmacy/logout" class="logout">Logout</a>
+    </div>
+
+    <div class="summary">
+        <h3>Billing Records</h3>
+        <p>All completed medicine dispensations and their generated bills.</p>
+    </div>
+
+    <div class="table-box">
+        <h3 style="margin-bottom:20px">Bill History (<%= bills.length %>)</h3>
+
+        <input type="text" id="searchInput" class="search" placeholder="Search bill, patient or doctor...">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Bill Number</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="billTable">
+                <% if (bills.length) { %>
+                    <% bills.forEach((bill, index) => { %>
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= bill.billNumber || 'N/A' %></td>
+                            <td><%= bill.patient?.name || 'N/A' %></td>
+                            <td><%= bill.doctor?.name || 'N/A' %></td>
+                            <td><%= bill.billedAt ? new Date(bill.billedAt).toLocaleDateString() : 'N/A' %></td>
+                            <td><%= bill.billItems?.length || 0 %></td>
+                            <td class="total">Rs. <%= Number(bill.billTotal || 0).toFixed(2) %></td>
+                            <td>
+                                <a class="view" href="/pharmacy/bill/<%= bill._id %>">View Bill</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr><td colspan="8" class="empty">No bills have been generated yet.</td></tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script>
+document.getElementById('searchInput').addEventListener('input', function(){
+    const search = this.value.toLowerCase();
+    document.querySelectorAll('#billTable tr').forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(search) ? '' : 'none';
+    });
+});
+</script>
+</body>
+</html>
